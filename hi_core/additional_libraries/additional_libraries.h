@@ -75,6 +75,8 @@ namespace icstdsp
 #include "fft_convolver/FFTConvolver.h"
 #include "fft_convolver/TwoStageFFTConvolver.h"
 
+#include "tiny_aes/aes.hpp"
+
 
 
 #if JUCE_MSVC
