@@ -53,8 +53,11 @@
 #include "eq_plot/FilterGraph.cpp"
 #include "eq_plot/EqComponent.cpp"
 
-
 #include "floating_layout/FloatingLayout.cpp"
 #include "hi_expansion/ExpansionFloatingTiles.cpp"
+
+#include "midi_overlays/SimpleMidiViewer.cpp"
+#include "midi_overlays/MidiDropper.cpp"
+#include "midi_overlays/MidiOverlayFactory.cpp"
 
 #include "wave_components/SampleComponents.cpp"
