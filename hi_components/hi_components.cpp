@@ -58,6 +58,7 @@
 
 #include "midi_overlays/SimpleMidiViewer.cpp"
 #include "midi_overlays/MidiDropper.cpp"
+#include "midi_overlays/MidiLooper.cpp"
 #include "midi_overlays/MidiOverlayFactory.cpp"
 
 #include "wave_components/SampleComponents.cpp"
