@@ -63,9 +63,14 @@
 
 
 #include "hi_tools/JavascriptTokeniser.cpp"
-#include "hi_tools/MarkdownElements.cpp"
-#include "hi_tools/Markdown.cpp"
-#include "hi_tools/MarkdownParser.cpp"
+#include "hi_markdown/MarkdownDatabase.cpp"
+#include "hi_markdown/MarkdownLayout.cpp"
+#include "hi_markdown/MarkdownElements.cpp"
+#include "hi_markdown/Markdown.cpp"
+#include "hi_markdown/MarkdownParser.cpp"
+#include "hi_markdown/MarkdownComponents.cpp"
+#include "hi_markdown/MarkdownPreview.cpp"
+
 #include "hi_tools/VariantBuffer.cpp"
 #include "hi_tools/Tables.cpp"
 
