@@ -59,10 +59,10 @@
 #define JUCE_MODULE_AVAILABLE_hi_modules                  1
 #define JUCE_MODULE_AVAILABLE_hi_sampler                  1
 #define JUCE_MODULE_AVAILABLE_hi_scripting                1
+#define JUCE_MODULE_AVAILABLE_hi_snex                     1
 #define JUCE_MODULE_AVAILABLE_hi_streaming                1
 #define JUCE_MODULE_AVAILABLE_hi_tools                    1
 #define JUCE_MODULE_AVAILABLE_hi_zstd                     1
-#define JUCE_MODULE_AVAILABLE_hnode_jit                   1
 #define JUCE_MODULE_AVAILABLE_juce_audio_basics           1
 #define JUCE_MODULE_AVAILABLE_juce_audio_devices          1
 #define JUCE_MODULE_AVAILABLE_juce_audio_formats          1
@@ -90,11 +90,11 @@
 #endif
 
 #ifndef    USE_FRONTEND
- //#define USE_FRONTEND 1
+ #define   USE_FRONTEND 0
 #endif
 
 #ifndef    USE_RAW_FRONTEND
- //#define USE_RAW_FRONTEND 0
+ #define   USE_RAW_FRONTEND 0
 #endif
 
 #ifndef    IS_STANDALONE_APP
@@ -106,11 +106,11 @@
 #endif
 
 #ifndef    USE_IPP
- #define   USE_IPP 1
+ #define   USE_IPP 0
 #endif
 
 #ifndef    USE_VDSP_FFT
- #define   USE_VDSP_FFT 0
+ //#define USE_VDSP_FFT 0
 #endif
 
 #ifndef    FRONTEND_IS_PLUGIN
@@ -130,7 +130,7 @@
 #endif
 
 #ifndef    HI_SUPPORT_FULL_DYNAMICS_HLAC
- //#define HI_SUPPORT_FULL_DYNAMICS_HLAC 0
+ #define   HI_SUPPORT_FULL_DYNAMICS_HLAC 1
 #endif
 
 #ifndef    IS_STANDALONE_FRONTEND
@@ -138,7 +138,7 @@
 #endif
 
 #ifndef    USE_GLITCH_DETECTION
- #define   USE_GLITCH_DETECTION 1
+ //#define USE_GLITCH_DETECTION 0
 #endif
 
 #ifndef    ENABLE_PLOTTER
@@ -166,11 +166,11 @@
 #endif
 
 #ifndef    ENABLE_CONSOLE_OUTPUT
- #define   ENABLE_CONSOLE_OUTPUT 1
+ //#define ENABLE_CONSOLE_OUTPUT 1
 #endif
 
 #ifndef    ENABLE_HOST_INFO
- #define   ENABLE_HOST_INFO 1
+ //#define ENABLE_HOST_INFO 1
 #endif
 
 #ifndef    ENABLE_STARTUP_LOGGER
@@ -178,7 +178,7 @@
 #endif
 
 #ifndef    ENABLE_CPU_MEASUREMENT
- #define   ENABLE_CPU_MEASUREMENT 1
+ //#define ENABLE_CPU_MEASUREMENT 1
 #endif
 
 #ifndef    USE_HARD_CLIPPER
@@ -208,29 +208,29 @@
 #endif
 
 #ifndef    HLAC_MEASURE_DECODING_PERFORMANCE
- #define   HLAC_MEASURE_DECODING_PERFORMANCE 0
+ //#define HLAC_MEASURE_DECODING_PERFORMANCE 0
 #endif
 
 #ifndef    HLAC_DEBUG_LOG
- #define   HLAC_DEBUG_LOG 0
+ //#define HLAC_DEBUG_LOG 0
 #endif
 
 #ifndef    HLAC_INCLUDE_TEST_SUITE
- #define   HLAC_INCLUDE_TEST_SUITE 0
+ //#define HLAC_INCLUDE_TEST_SUITE 0
 #endif
 
 //==============================================================================
 // hi_modules flags:
 
 #ifndef    HI_ENABLE_CUSTOM_NODE_LOCATION
- #define   HI_ENABLE_CUSTOM_NODE_LOCATION 1
+ //#define HI_ENABLE_CUSTOM_NODE_LOCATION 0
 #endif
 
 //==============================================================================
 // hi_streaming flags:
 
 #ifndef    STANDALONE_STREAMING
- #define   STANDALONE_STREAMING 0
+ //#define STANDALONE_STREAMING 1
 #endif
 
 //==============================================================================
@@ -257,11 +257,11 @@
 #endif
 
 #ifndef    JUCE_ALSA
- #define   JUCE_ALSA 1
+ //#define JUCE_ALSA 1
 #endif
 
 #ifndef    JUCE_JACK
- #define   JUCE_JACK 1
+ //#define JUCE_JACK 0
 #endif
 
 #ifndef    JUCE_BELA
@@ -307,19 +307,19 @@
 // juce_audio_processors flags:
 
 #ifndef    JUCE_PLUGINHOST_VST
- #define   JUCE_PLUGINHOST_VST 0
+ //#define JUCE_PLUGINHOST_VST 0
 #endif
 
 #ifndef    JUCE_PLUGINHOST_VST3
- #define   JUCE_PLUGINHOST_VST3 0
+ //#define JUCE_PLUGINHOST_VST3 0
 #endif
 
 #ifndef    JUCE_PLUGINHOST_AU
- #define   JUCE_PLUGINHOST_AU 0
+ //#define JUCE_PLUGINHOST_AU 0
 #endif
 
 #ifndef    JUCE_PLUGINHOST_LADSPA
- #define   JUCE_PLUGINHOST_LADSPA 0
+ //#define JUCE_PLUGINHOST_LADSPA 0
 #endif
 
 //==============================================================================
@@ -361,7 +361,7 @@
 #endif
 
 #ifndef    JUCE_LOAD_CURL_SYMBOLS_LAZILY
- //#define JUCE_LOAD_CURL_SYMBOLS_LAZILY 0
+ #define   JUCE_LOAD_CURL_SYMBOLS_LAZILY 1
 #endif
 
 #ifndef    JUCE_CATCH_UNHANDLED_EXCEPTIONS
@@ -377,7 +377,7 @@
 #endif
 
 #ifndef    JUCE_ENABLE_AUDIO_GUARD
- #define   JUCE_ENABLE_AUDIO_GUARD 1
+ //#define JUCE_ENABLE_AUDIO_GUARD 0
 #endif
 
 //==============================================================================
