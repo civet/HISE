@@ -35,9 +35,7 @@
 
 #include <typeindex>
 
-#define HNODE_JIT_MAX_NUM_FUNCTION_PARAMETERS 5
-
-#include "JitFunctions.h"
+#include "snex_jit_Functions.h"
 #include "snex_jit_BaseScope.h"
 #include "snex_jit_GlobalScope.h"
 #include "snex_jit_JitCallableObject.h"
@@ -63,102 +61,6 @@ typedef uint64_t AddressType;
 #else
 typedef uint32_t AddressType;
 #endif
-
-
-
-
-
-#if 0
-/** The scope object that holds all global values and compiled functions. 
-*
-*	After compilation, this object will contain all functions and storage for the global variables of one instance.
-*
-*/
-class JITScope
-{
-public:
-
-	/** Creates a new scope. */
-	JITScope(GlobalScope* globalMemoryPool=nullptr);
-
-	~JITScope();
-
-	void setName(const Identifier& name_)
-	{
-		name = name_;
-	}
-
-	Identifier getName() { return name; };
-
-	String dumpAssembly();
-
-	int isBufferOverflow(int globalIndex) const;
-
-	Result getCompiledFunction(FunkyFunctionData& functionToSearch);
-
-	typedef ReferenceCountedObjectPtr<JITScope> Ptr;
-
-	class Pimpl;
-
-private:
-
-	Identifier name;
-
-	friend class GlobalParser;
-
-	ScopedPointer<Pimpl> pimpl;
-
-	JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(JITScope)
-};
-#endif
-
-
-
-#if 0
-
-class JITCompiler : public DynamicObject
-{
-public:
-
-	
-
-	Identifier getModuleName() { return Identifier("Example"); };
-
-	/** Creates a compiler for the given code.
-	*
-	*	It just preprocesses the code on creation. In order to actually compile, call compileAndReturnScope()
-	*/
-	JITCompiler(const String& codeToCompile);
-
-	/** Destroys the compiler. The lifetime of created scopes are independent. */
-	~JITCompiler();
-
-	/** Compiles the code that was passed in during construction and returns a HiseJITScope object that contains the global variables and functions. */
-	JITScope* compileAndReturnScope(GlobalScope* globalMemoryPool = nullptr) const;
-
-	JITScope* compileOneLineExpressionAndReturnScope(const Array<Types::ID>& typeList, GlobalScope* globalMemoryPool = nullptr) const;
-
-	/** Checks if the compilation went smooth. */
-	bool wasCompiledOK() const;
-
-	/** Get the error message for compilation errors. */
-	String getErrorMessage() const;
-
-	/** Returns the code the compiler will be using to create scopes. */
-	String getCode(bool getPreprocessedCode) const;
-
-private:
-
-	class Pimpl;
-
-	ScopedPointer<Pimpl> pimpl;
-
-	JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(JITCompiler)
-};
-#endif
-
-
-
 
 
 
