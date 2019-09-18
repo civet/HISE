@@ -56,6 +56,9 @@ struct MarkdownHeader
 
 	String getKeyValue(const String& key) const;
 
+	/** Returns the colour from the `colour` property (as #AARRGGBB String). */
+	Colour getColour() const;
+
 	/** Creates a String representation of the header. */
 	String toString() const;
 
