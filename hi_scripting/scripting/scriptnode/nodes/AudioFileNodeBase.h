@@ -62,7 +62,7 @@ public:
 	void updateFile(Identifier id, var newValue);
 	void updateIndex(Identifier id, var newValue);
 
-	void createParameters(Array<ParameterData>& data) override;
+	void createParameters(ParameterDataList& data) override;
 	void addListener(Listener* l);
 	void removeListener(Listener* l);
 
