@@ -58,22 +58,12 @@ public:
 
 	virtual ~HiseDspBase() {};
 
+	bool isPolyphonic() const { return false; }
+
 	virtual void initialise(NodeBase* n)
 	{
 		ignoreUnused(n);
 	}
-
-	virtual void prepare(PrepareSpecs ) {};
-
-	virtual void handleHiseEvent(HiseEvent& e)
-	{
-		ignoreUnused(e);
-	};
-
-	JUCE_DECLARE_WEAK_REFERENCEABLE(HiseDspBase);
-
-	
-	JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(HiseDspBase);
 };
 
 template <class T> class SingleWrapper : public HiseDspBase
@@ -85,15 +75,11 @@ public:
 		obj.initialise(n);
 	}
 
-	void handleHiseEvent(HiseEvent& e) final override
+	void handleHiseEvent(HiseEvent& e)
 	{
 		obj.handleHiseEvent(e);
 	}
 
-	bool isPolyphonic() const
-	{
-		return obj.getWrappedObject().isPolyphonic();
-	}
 
 protected:
 
