@@ -34,22 +34,17 @@
 namespace hise {
 using namespace juce;
 
-
-
-void SnexEditorPanel::workbenchChanged(snex::ui::WorkbenchData::Ptr newWorkbench)
-{
-	addAndMakeVisible(playground = new snex::jit::SnexPlayground(newWorkbench));
-}
-
 void SnexTileBase::setCurrentFile(const File& f)
 {
 	currentFile = f;
 
-	auto df = new snex::ui::WorkbenchData::DefaultCodeProvider(nullptr, f);
+	auto df = new hise::DspNetworkCodeProvider(nullptr, getMainController(), f);
 
 	auto wb = dynamic_cast<BackendProcessor*>(getMainController())->workbenches.getWorkbenchDataForCodeProvider(df, true);
 
-	wb->setCompileHandler(new snex::JitNodeCompileThread(wb, getMainController()->getGlobalUIUpdater()));
+	wb->setCompileHandler(new hise::DspNetworkCompileHandler(wb, getMainController()));
+
+	//wb->setCompileHandler(new snex::JitNodeCompileThread(wb, getMainController()->getGlobalUIUpdater()));
 
 	workbenchChanged(wb);
 
@@ -61,5 +56,16 @@ void SnexTileBase::setCurrentFile(const File& f)
 }
 
 
+
+void SnexEditorPanel::recompiled(snex::ui::WorkbenchData::Ptr)
+{
+	if (auto dnp = dynamic_cast<DspNetworkCodeProvider*>(wb->getCodeProvider()))
+	{
+		if (dnp->source == DspNetworkCodeProvider::SourceMode::InterpretedNode)
+		{
+			playground->updateTextFromCodeProvider();
+		}
+	}
+}
 
 }
