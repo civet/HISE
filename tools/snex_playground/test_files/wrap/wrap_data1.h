@@ -18,10 +18,9 @@ struct X
 
 	template <int P> void setParameter(double v) {}
 	
-	static const int NumTables = 1;
-
 	void setExternalData(const ExternalData& d, int index)
 	{
+		//Console.print(125);
 		d.referBlockTo(f, 0);
 	}
 	
@@ -37,41 +36,14 @@ struct LookupTable
 
 LookupTable lut;
 
+ExternalData o = {lut};
 
-
-/** A data handler that forwards the table to the X object. */
-struct DataHandler
-{
-	static const int NumTables = 1;
-	static const int NumAudioFiles = 0;
-	static const int NumSliderPacks = 0;
-
-	DataHandler(X& obj)
-	{
-		ExternalData o(lut);
-		obj.setExternalData(o, 0);
-	}
-	
-	void setExternalData(X& obj, const ExternalData& d, int index)
-	{
-		if(index == 0)
-		    obj.setExternalData(d, 0);
-	}
-	
-	
-};
-
-wrap::data<X, DataHandler> mainObject;
-
-
+wrap::data<X, data::embedded::table<LookupTable>> mainObject;
 
 int main(int input)
 {
-	ExternalData o(lut);
-
-	mainObject.setExternalData(o, 0);
-
 	
+	mainObject.setExternalData(o, 0);
 
 	return mainObject.getWrappedObject().f.size();
 }
