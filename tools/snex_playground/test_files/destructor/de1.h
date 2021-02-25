@@ -33,9 +33,6 @@ int main(int input)
 
 	ScopedX b;
 	
-	
-	
-
 	return counter;
 }
 
