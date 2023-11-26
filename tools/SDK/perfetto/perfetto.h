@@ -1593,9 +1593,12 @@ class PERFETTO_EXPORT_COMPONENT ScatteredStreamWriter {
   }
 
   inline void WriteBytes(const uint8_t* src, size_t size) {
-    uint8_t* const end = write_ptr_ + size;
-    if (PERFETTO_LIKELY(end <= cur_range_.end))
+            
+    auto write_pos = reinterpret_cast<uintptr_t>(write_ptr_);
+    auto end_pos = reinterpret_cast<uintptr_t>(cur_range_.end);
+    if (PERFETTO_LIKELY(end_pos - write_pos >= size))
       return WriteBytesUnsafe(src, size);
+      
     WriteBytesSlowPath(src, size);
   }
 
